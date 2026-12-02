@@ -1,5 +1,5 @@
 /* Homepage: a scroll-driven story that ends at "ask for a price". Choreography lives in src/assets/js/home.js. */
-const { esc, icon, card, breedArt, lines } = require("../lib/ui");
+const { esc, icon, card, breedArt, lines, photo } = require("../lib/ui");
 
 // The husky, in three layers (tail behind, body, head on top) so the head can follow the cursor and the tail can wag.
 const pup = (where) => `<div class="pup pup--${where}" data-pup="${where}" data-cursor="Pet me" role="img" aria-label="A husky puppy. Tap it to make it hop.">
@@ -84,9 +84,12 @@ module.exports = function home(data) {
     </div>
     ${data.sizes.map((s, i) => {
       const list = data.breeds.filter((b) => b.size === s.id);
+      const show = byId[s.showcase];
+      const showSrc = show && photo(show.id);
       return `<div class="size size--c${i + 1}" data-size-panel style="--s:${s.scale}">
       <div class="size__num">0${i + 1}</div>
       <div class="size__paw">${icon.paw}</div>
+      ${showSrc ? `<a class="size__photo" href="breeds/${show.id}.html" data-cursor="Meet"><span class="size__frame"><img src="${showSrc}" alt="${esc(show.name)} puppy" loading="lazy" decoding="async"><span class="size__tag">${esc(show.name)}</span></span></a>` : ""}
       <div class="size__info">
         <h3 class="size__label">${s.label}</h3>
         <p class="size__weight">${s.weight}</p>

@@ -31,11 +31,12 @@
   };
 
   const sizes = [
-    { id: "toy", label: "Toy", weight: "Under 5 kg", fit: "Flats, first-time owners, laps", scale: 0.42 },
-    { id: "small", label: "Small", weight: "5 – 14 kg", fit: "Flats and busy families", scale: 0.58 },
-    { id: "medium", label: "Medium", weight: "14 – 30 kg", fit: "Active homes with some space", scale: 0.74 },
-    { id: "large", label: "Large", weight: "25 – 60 kg", fit: "Families, houses, guarding", scale: 0.88 },
-    { id: "giant", label: "Giant", weight: "50 kg and up", fit: "Large homes and experienced owners", scale: 1 },
+    // `showcase`: the breed whose photo stands for this size on the homepage size panels.
+    { id: "toy", label: "Toy", weight: "Under 5 kg", fit: "Flats, first-time owners, laps", scale: 0.42, showcase: "toy-poodle" },
+    { id: "small", label: "Small", weight: "5 – 14 kg", fit: "Flats and busy families", scale: 0.58, showcase: "blue-french-bulldog" },
+    { id: "medium", label: "Medium", weight: "14 – 30 kg", fit: "Active homes with some space", scale: 0.74, showcase: "odd-eyed-siberian-husky" },
+    { id: "large", label: "Large", weight: "25 – 60 kg", fit: "Families, houses, guarding", scale: 0.88, showcase: "golden-retriever" },
+    { id: "giant", label: "Giant", weight: "50 kg and up", fit: "Large homes and experienced owners", scale: 1, showcase: "formentino-cane-corso" },
   ];
 
   /*
