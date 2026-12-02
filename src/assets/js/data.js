@@ -15,10 +15,10 @@
     short: "Paws",
     city: "Amritsar",
     region: "Punjab",
-    // TODO: client's real numbers. `phone` is dialled, `whatsapp` is digits only with country code.
-    phone: "+910000000000",
-    phoneDisplay: "+91 00000 00000",
-    whatsapp: "910000000000",
+    // `phone` is dialled, `whatsapp` is digits only with country code.
+    phone: "+918847361573",
+    phoneDisplay: "+91 88473 61573",
+    whatsapp: "918847361573",
     email: "hello@pawsboutique.in", // TODO
     address: "Amritsar, Punjab", // TODO: full street address
     hours: "Open daily, 10 am – 8 pm", // TODO
@@ -78,6 +78,8 @@
       blurb: "Striking, sociable and built for snow. A Husky in Amritsar needs an air-conditioned room in summer, early-morning walks and plenty of exercise." },
     { id: "samoyed", name: "Samoyed", size: "medium", origin: "Siberia", life: "12–14 yrs", weight: "16–30 kg", traits: ["Gentle", "Adaptable", "Friendly"], kids: "Yes", flat: false, grooming: "High", energy: "High", heat: "ac", coat: ["#E9E5DD", "#FFFFFF"],
       blurb: "The famous Samoyed smile comes with a gentle, people-loving temperament — and a heavy white coat that needs a cool home and regular grooming." },
+    { id: "chow-chow", name: "Chow Chow", size: "medium", origin: "China", life: "8–12 yrs", weight: "20–32 kg", traits: ["Dignified", "Loyal", "Calm"], kids: "Older kids", flat: true, grooming: "High", energy: "Low", heat: "ac", coat: ["#D9B48A", "#F4E6CF"],
+      blurb: "A teddy-bear coat and the famous blue-black tongue. Chow Chows are calm, clean and loyal to their family, and need an air-conditioned room and regular brushing through a Punjab summer." },
     { id: "english-bulldog", name: "English Bulldog", size: "medium", origin: "England", life: "8–10 yrs", weight: "18–23 kg", traits: ["Calm", "Courageous", "Friendly"], kids: "Yes", flat: true, grooming: "Low", energy: "Low", heat: "ac", coat: ["#C69C76", "#F2E8DC"],
       blurb: "Steady, patient and low-energy. Bulldogs are content in a flat but must be kept cool — they do not handle heat well." },
 
