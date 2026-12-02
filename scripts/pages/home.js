@@ -68,7 +68,7 @@ module.exports = function home(data) {
 
 <section class="stats">
   <div class="wrap stats__grid">
-    <div class="stat stat--sky"><span class="stat__n" data-count="${data.breeds.length}">${data.breeds.length}</span><span class="stat__l">breeds, from toy to giant</span><span class="stat__ic">${icon.paw}</span></div>
+    <div class="stat stat--sky"><span class="stat__n" data-count="${data.breedCount}">${data.breedCount}</span><span class="stat__l">breeds, from toy to giant</span><span class="stat__ic">${icon.paw}</span></div>
     <div class="stat stat--lilac"><span class="stat__n" data-count="8">8</span><span class="stat__l">weeks minimum before any puppy goes home</span><span class="stat__ic">${icon.check}</span></div>
     <div class="stat stat--maroon"><span class="stat__n" data-count="1">1</span><span class="stat__l">message to get prices, photos and videos</span><span class="stat__ic">${icon.whatsapp}</span></div>
   </div>
@@ -111,6 +111,7 @@ module.exports = function home(data) {
     </div>
     <div class="filters" role="tablist" aria-label="Filter breeds" data-filters>
       <button type="button" role="tab" aria-selected="true" data-filter="popular">Popular</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="special">★ Special</button>
       <button type="button" role="tab" aria-selected="false" data-filter="all">All ${data.breeds.length}</button>
       ${data.sizes.map((s) => `<button type="button" role="tab" aria-selected="false" data-filter="${s.id}">${s.label}</button>`).join("")}
       <span class="filters__pill" aria-hidden="true" data-filter-pill></span>
@@ -118,7 +119,7 @@ module.exports = function home(data) {
     <div class="grid" data-grid>
       ${ordered.map((b) => card(b, data, root).replace("data-card", `data-card${b.featured ? " data-featured" : ""}`)).join("")}
     </div>
-    <div class="listing__more"><a class="btn btn--ghost btn--lg" href="puppies.html" data-magnetic><span>Search all ${data.breeds.length} breeds</span>${icon.arrow}</a></div>
+    <div class="listing__more"><a class="btn btn--ghost btn--lg" href="puppies.html" data-magnetic><span>Search all ${data.breedCount} breeds</span>${icon.arrow}</a></div>
   </div>
 </section>
 
@@ -264,7 +265,7 @@ module.exports = function home(data) {
 
   return {
     title: `${c.name} — Pedigree Puppies for Sale in ${c.city}`,
-    description: `Healthy, vet-checked pedigree puppies in ${c.city}, ${c.region}. ${data.breeds.length} breeds from Pomeranian and Shih Tzu to Labrador and German Shepherd. Ask for a price on WhatsApp.`,
+    description: `Healthy, vet-checked pedigree puppies in ${c.city}, ${c.region}. ${data.breedCount} breeds from Pomeranian and Shih Tzu to Labrador and German Shepherd. Ask for a price on WhatsApp.`,
     body,
     page: "home",
     canonical: "",

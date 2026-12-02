@@ -46,7 +46,7 @@
    */
   const breeds = [
     // Toy
-    { id: "pomeranian", name: "Pomeranian", size: "toy", origin: "Germany", life: "12–16 yrs", weight: "1.8–3.5 kg", traits: ["Bold", "Lively", "Alert"], kids: "Older kids", flat: true, grooming: "High", energy: "Medium", heat: "moderate", coat: ["#E39A4B", "#F6D3A3"], featured: true,
+    { id: "pomeranian", name: "Pomeranian", size: "toy", origin: "Germany", life: "12–16 yrs", weight: "1.8–3.5 kg", traits: ["Bold", "Lively", "Alert"], kids: "Older kids", flat: true, grooming: "High", energy: "Medium", heat: "moderate", coat: ["#E39A4B", "#F6D3A3"],
       blurb: "A big personality in a three-kilo frame. Pomeranians are bright, easy to carry, and happy in a flat — with a thick double coat that needs brushing a few times a week." },
     { id: "shih-tzu", name: "Shih Tzu", size: "toy", origin: "Tibet", life: "10–16 yrs", weight: "4–7.5 kg", traits: ["Affectionate", "Outgoing", "Calm"], kids: "Yes", flat: true, grooming: "High", energy: "Low", heat: "moderate", coat: ["#C9A27A", "#F3EDE4"], featured: true,
       blurb: "Bred to be a companion and nothing else. Shih Tzus are gentle, low-energy and very attached to their people — one of the easiest breeds for a flat." },
@@ -108,6 +108,32 @@
       blurb: "A calm, athletic Italian mastiff. Devoted to family and a formidable guardian — best with an owner who will train consistently." },
   ];
 
+  /*
+   * Special lines: rare colours and features, each with its own card, page and "special" sticker.
+   * `of` is the breed it belongs to; every fact not listed here is copied from that breed.
+   * `badge` is the sticker text on the card. Photo: src/assets/img/breeds/<id>.webp.
+   */
+  const specials = [
+    { id: "party-pomeranian", of: "pomeranian", name: "Super Compact Party Pomeranian", badge: "Party coat", featured: true,
+      blurb: "A tiny, extra-compact Pomeranian in a party coat: white with patches of colour. Every puppy's pattern is one of a kind." },
+    { id: "black-toy-poodle", of: "toy-poodle", name: "Black Toy Poodle", badge: "Jet black",
+      blurb: "A deep, solid black Toy Poodle with tight curls. Clever, gentle and low-shedding, in the classic show colour." },
+    { id: "blue-french-bulldog", of: "french-bulldog", name: "Blue French Bulldog", badge: "Blue coat", featured: true, coat: ["#6E7781", "#AEB5BC"],
+      blurb: "The sought-after blue-grey French Bulldog. The same easygoing, flat-friendly Frenchie, in a rare coat colour." },
+    { id: "silver-french-bulldog", of: "french-bulldog", name: "Silver French Bulldog", badge: "Silver coat", coat: ["#8E949A", "#D3D6D9"],
+      blurb: "A light silver-grey French Bulldog: one of the rarest Frenchie colours, with the breed's playful, easygoing nature." },
+    { id: "odd-eyed-siberian-husky", of: "siberian-husky", name: "Odd-Eyed Siberian Husky", badge: "Odd eyes", featured: true,
+      blurb: "One brown eye and one ice-blue eye. A striking Siberian Husky that needs the same cool room in summer and plenty of exercise." },
+    { id: "formentino-cane-corso", of: "cane-corso", name: "Formentino Cane Corso", badge: "Formentino", coat: ["#C9A27A", "#7A7F86"],
+      blurb: "The rare Formentino Cane Corso: a fawn coat with a blue-grey mask. Calm, loyal and protective, for an owner who will train consistently." },
+  ];
+  // Each special sits right after its breed in every list.
+  for (const s of specials.slice().reverse()) {
+    const i = breeds.findIndex((b) => b.id === s.of);
+    breeds.splice(i + 1, 0, { ...breeds[i], featured: false, ...s, special: true });
+  }
+  const breedCount = breeds.filter((b) => !b.special).length;
+
   // TODO: confirm each line with the client before launch.
   const promises = [
     { title: "Vet health check", text: "Every puppy is examined by a vet before it goes home." },
@@ -138,5 +164,5 @@
   // The hero headline cycles through these: "Meet your new …"
   const heroWords = ["best friend.", "sofa buddy.", "shadow.", "walk partner.", "forever pup."];
 
-  return { company, sizes, breeds, promises, steps, faqs, heroWords };
+  return { company, sizes, breeds, breedCount, promises, steps, faqs, heroWords };
 });

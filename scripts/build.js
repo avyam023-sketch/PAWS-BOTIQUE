@@ -72,5 +72,5 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = built.filter((r) => r !== "404.html").map((r) => `  <url><loc>${data.company.siteUrl}/${r === "index.html" ? "" : r}</loc><lastmod>${today}</lastmod></url>`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 
-console.log(`Built ${built.length} pages (${data.breeds.length} breeds) → dist/`);
+console.log(`Built ${built.length} pages (${data.breedCount} breeds + ${data.breeds.length - data.breedCount} specials) → dist/`);
 if (todo.length) console.warn(`\nBefore launch:\n${todo.map((t) => `  • ${t}`).join("\n")}`);

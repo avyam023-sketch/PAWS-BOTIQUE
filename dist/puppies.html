@@ -64,15 +64,20 @@
     </div>
     <div class="filters" role="tablist" aria-label="Filter by size" data-filters>
       <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="special">★ Special</button>
       <button type="button" role="tab" aria-selected="false" data-filter="toy">Toy</button><button type="button" role="tab" aria-selected="false" data-filter="small">Small</button><button type="button" role="tab" aria-selected="false" data-filter="medium">Medium</button><button type="button" role="tab" aria-selected="false" data-filter="large">Large</button><button type="button" role="tab" aria-selected="false" data-filter="giant">Giant</button>
       <span class="filters__pill" aria-hidden="true" data-filter-pill></span>
     </div>
-    <p class="results" aria-live="polite"><span data-result-count>26</span> breeds</p>
+    <p class="results" aria-live="polite"><span data-result-count>32</span> breeds</p>
     <div class="grid" data-grid>
-      <article class="card" data-card data-size="toy" data-flat="true" data-heat="moderate" data-search="pomeranian germany toy bold lively alert">
+      <article class="card" data-card data-size="toy" data-flat="true" data-heat="moderate" data-search="pomeranian germany toy bold lively alert ">
   <a class="card__media" href="breeds/pomeranian.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
-    <img src="assets/img/breeds/pomeranian.webp" alt="Pomeranian puppy" loading="lazy" decoding="async">
+    <div class="art" style="--c1:#E39A4B;--c2:#F6D3A3" role="img" aria-label="Pomeranian">
+      <span class="art__initial" aria-hidden="true">P</span>
+      <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
+    </div>
     <span class="card__size">Toy</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Germany</p>
@@ -86,13 +91,32 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="moderate" data-search="shih tzu tibet toy affectionate outgoing calm">
+</article><article class="card card--special" data-card data-special data-size="toy" data-flat="true" data-heat="moderate" data-search="super compact party pomeranian germany toy bold lively alert special rare party coat">
+  <a class="card__media" href="breeds/party-pomeranian.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
+    <img src="assets/img/breeds/party-pomeranian.webp" alt="Super Compact Party Pomeranian puppy" loading="lazy" decoding="async">
+    <span class="card__size">Toy</span>
+    <span class="card__special">★ Party coat</span>
+  </a>
+  <div class="card__body">
+    <p class="card__origin">Germany</p>
+    <h3 class="card__name"><a href="breeds/party-pomeranian.html">Super Compact Party Pomeranian</a></h3>
+    <ul class="card__traits"><li>Bold</li><li>Lively</li><li>Alert</li></ul>
+    <dl class="card__specs">
+      <div><dt>Lifespan</dt><dd>12–16 yrs</dd></div>
+      <div><dt>Adult weight</dt><dd>1.8–3.5 kg</dd></div>
+    </dl>
+    <button class="btn btn--price" type="button" data-quote-open="party-pomeranian" data-cursor="Price">
+      <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="moderate" data-search="shih tzu tibet toy affectionate outgoing calm ">
   <a class="card__media" href="breeds/shih-tzu.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#C9A27A;--c2:#F3EDE4" role="img" aria-label="Shih Tzu">
       <span class="art__initial" aria-hidden="true">S</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Toy</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Tibet</p>
@@ -106,10 +130,11 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="good" data-search="toy poodle france toy clever gentle low-shedding">
+</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="good" data-search="toy poodle france toy clever gentle low-shedding ">
   <a class="card__media" href="breeds/toy-poodle.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/toy-poodle.webp" alt="Toy Poodle puppy" loading="lazy" decoding="async">
     <span class="card__size">Toy</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">France</p>
@@ -123,10 +148,29 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="good" data-search="maltese malta toy gentle playful charming">
+</article><article class="card card--special" data-card data-special data-size="toy" data-flat="true" data-heat="good" data-search="black toy poodle france toy clever gentle low-shedding special rare jet black">
+  <a class="card__media" href="breeds/black-toy-poodle.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
+    <img src="assets/img/breeds/black-toy-poodle.webp" alt="Black Toy Poodle puppy" loading="lazy" decoding="async">
+    <span class="card__size">Toy</span>
+    <span class="card__special">★ Jet black</span>
+  </a>
+  <div class="card__body">
+    <p class="card__origin">France</p>
+    <h3 class="card__name"><a href="breeds/black-toy-poodle.html">Black Toy Poodle</a></h3>
+    <ul class="card__traits"><li>Clever</li><li>Gentle</li><li>Low-shedding</li></ul>
+    <dl class="card__specs">
+      <div><dt>Lifespan</dt><dd>14–18 yrs</dd></div>
+      <div><dt>Adult weight</dt><dd>2–3 kg</dd></div>
+    </dl>
+    <button class="btn btn--price" type="button" data-quote-open="black-toy-poodle" data-cursor="Price">
+      <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="good" data-search="maltese malta toy gentle playful charming ">
   <a class="card__media" href="breeds/maltese.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/maltese.webp" alt="Maltese puppy" loading="lazy" decoding="async">
     <span class="card__size">Toy</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Malta</p>
@@ -140,13 +184,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="good" data-search="chihuahua mexico toy loyal sassy alert">
+</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="good" data-search="chihuahua mexico toy loyal sassy alert ">
   <a class="card__media" href="breeds/chihuahua.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#D8A46A;--c2:#F4E2C6" role="img" aria-label="Chihuahua">
       <span class="art__initial" aria-hidden="true">C</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Toy</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Mexico</p>
@@ -160,10 +205,11 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="moderate" data-search="yorkshire terrier england toy brave affectionate spirited">
+</article><article class="card" data-card data-size="toy" data-flat="true" data-heat="moderate" data-search="yorkshire terrier england toy brave affectionate spirited ">
   <a class="card__media" href="breeds/yorkshire-terrier.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/yorkshire-terrier.webp" alt="Yorkshire Terrier puppy" loading="lazy" decoding="async">
     <span class="card__size">Toy</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">England</p>
@@ -177,13 +223,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="small" data-flat="true" data-heat="ac" data-search="pug china small charming even-tempered loving">
+</article><article class="card" data-card data-size="small" data-flat="true" data-heat="ac" data-search="pug china small charming even-tempered loving ">
   <a class="card__media" href="breeds/pug.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#C9A77C;--c2:#3A3129" role="img" aria-label="Pug">
       <span class="art__initial" aria-hidden="true">P</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Small</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">China</p>
@@ -197,13 +244,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="small" data-flat="true" data-heat="good" data-search="beagle england small merry curious friendly">
+</article><article class="card" data-card data-size="small" data-flat="true" data-heat="good" data-search="beagle england small merry curious friendly ">
   <a class="card__media" href="breeds/beagle.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#B9733F;--c2:#F2EBDF" role="img" aria-label="Beagle">
       <span class="art__initial" aria-hidden="true">B</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Small</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">England</p>
@@ -217,10 +265,11 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="small" data-flat="true" data-heat="ac" data-search="french bulldog france small easygoing adaptable playful">
+</article><article class="card" data-card data-size="small" data-flat="true" data-heat="ac" data-search="french bulldog france small easygoing adaptable playful ">
   <a class="card__media" href="breeds/french-bulldog.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/french-bulldog.webp" alt="French Bulldog puppy" loading="lazy" decoding="async">
     <span class="card__size">Small</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">France</p>
@@ -234,13 +283,50 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="small" data-flat="true" data-heat="moderate" data-search="lhasa apso tibet small confident independent watchful">
+</article><article class="card card--special" data-card data-special data-size="small" data-flat="true" data-heat="ac" data-search="blue french bulldog france small easygoing adaptable playful special rare blue coat">
+  <a class="card__media" href="breeds/blue-french-bulldog.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
+    <img src="assets/img/breeds/blue-french-bulldog.webp" alt="Blue French Bulldog puppy" loading="lazy" decoding="async">
+    <span class="card__size">Small</span>
+    <span class="card__special">★ Blue coat</span>
+  </a>
+  <div class="card__body">
+    <p class="card__origin">France</p>
+    <h3 class="card__name"><a href="breeds/blue-french-bulldog.html">Blue French Bulldog</a></h3>
+    <ul class="card__traits"><li>Easygoing</li><li>Adaptable</li><li>Playful</li></ul>
+    <dl class="card__specs">
+      <div><dt>Lifespan</dt><dd>10–12 yrs</dd></div>
+      <div><dt>Adult weight</dt><dd>Under 13 kg</dd></div>
+    </dl>
+    <button class="btn btn--price" type="button" data-quote-open="blue-french-bulldog" data-cursor="Price">
+      <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</article><article class="card card--special" data-card data-special data-size="small" data-flat="true" data-heat="ac" data-search="silver french bulldog france small easygoing adaptable playful special rare silver coat">
+  <a class="card__media" href="breeds/silver-french-bulldog.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
+    <img src="assets/img/breeds/silver-french-bulldog.webp" alt="Silver French Bulldog puppy" loading="lazy" decoding="async">
+    <span class="card__size">Small</span>
+    <span class="card__special">★ Silver coat</span>
+  </a>
+  <div class="card__body">
+    <p class="card__origin">France</p>
+    <h3 class="card__name"><a href="breeds/silver-french-bulldog.html">Silver French Bulldog</a></h3>
+    <ul class="card__traits"><li>Easygoing</li><li>Adaptable</li><li>Playful</li></ul>
+    <dl class="card__specs">
+      <div><dt>Lifespan</dt><dd>10–12 yrs</dd></div>
+      <div><dt>Adult weight</dt><dd>Under 13 kg</dd></div>
+    </dl>
+    <button class="btn btn--price" type="button" data-quote-open="silver-french-bulldog" data-cursor="Price">
+      <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</article><article class="card" data-card data-size="small" data-flat="true" data-heat="moderate" data-search="lhasa apso tibet small confident independent watchful ">
   <a class="card__media" href="breeds/lhasa-apso.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#D6B98F;--c2:#F5EDE0" role="img" aria-label="Lhasa Apso">
       <span class="art__initial" aria-hidden="true">L</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Small</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Tibet</p>
@@ -254,13 +340,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="small" data-flat="true" data-heat="good" data-search="dachshund germany small curious clever spunky">
+</article><article class="card" data-card data-size="small" data-flat="true" data-heat="good" data-search="dachshund germany small curious clever spunky ">
   <a class="card__media" href="breeds/dachshund.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#7B3F22;--c2:#C98C5A" role="img" aria-label="Dachshund">
       <span class="art__initial" aria-hidden="true">D</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Small</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Germany</p>
@@ -274,13 +361,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="medium" data-flat="true" data-heat="moderate" data-search="cocker spaniel england medium gentle happy smart">
+</article><article class="card" data-card data-size="medium" data-flat="true" data-heat="moderate" data-search="cocker spaniel england medium gentle happy smart ">
   <a class="card__media" href="breeds/cocker-spaniel.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#A2552C;--c2:#E2B07E" role="img" aria-label="Cocker Spaniel">
       <span class="art__initial" aria-hidden="true">C</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Medium</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">England</p>
@@ -294,10 +382,11 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="medium" data-flat="false" data-heat="ac" data-search="siberian husky siberia medium friendly energetic vocal">
+</article><article class="card" data-card data-size="medium" data-flat="false" data-heat="ac" data-search="siberian husky siberia medium friendly energetic vocal ">
   <a class="card__media" href="breeds/siberian-husky.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/siberian-husky.webp" alt="Siberian Husky puppy" loading="lazy" decoding="async">
     <span class="card__size">Medium</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Siberia</p>
@@ -311,10 +400,29 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="medium" data-flat="false" data-heat="ac" data-search="samoyed siberia medium gentle adaptable friendly">
+</article><article class="card card--special" data-card data-special data-size="medium" data-flat="false" data-heat="ac" data-search="odd-eyed siberian husky siberia medium friendly energetic vocal special rare odd eyes">
+  <a class="card__media" href="breeds/odd-eyed-siberian-husky.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
+    <img src="assets/img/breeds/odd-eyed-siberian-husky.webp" alt="Odd-Eyed Siberian Husky puppy" loading="lazy" decoding="async">
+    <span class="card__size">Medium</span>
+    <span class="card__special">★ Odd eyes</span>
+  </a>
+  <div class="card__body">
+    <p class="card__origin">Siberia</p>
+    <h3 class="card__name"><a href="breeds/odd-eyed-siberian-husky.html">Odd-Eyed Siberian Husky</a></h3>
+    <ul class="card__traits"><li>Friendly</li><li>Energetic</li><li>Vocal</li></ul>
+    <dl class="card__specs">
+      <div><dt>Lifespan</dt><dd>12–14 yrs</dd></div>
+      <div><dt>Adult weight</dt><dd>16–27 kg</dd></div>
+    </dl>
+    <button class="btn btn--price" type="button" data-quote-open="odd-eyed-siberian-husky" data-cursor="Price">
+      <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</article><article class="card" data-card data-size="medium" data-flat="false" data-heat="ac" data-search="samoyed siberia medium gentle adaptable friendly ">
   <a class="card__media" href="breeds/samoyed.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/samoyed.webp" alt="Samoyed puppy" loading="lazy" decoding="async">
     <span class="card__size">Medium</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Siberia</p>
@@ -328,10 +436,11 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="medium" data-flat="true" data-heat="ac" data-search="chow chow china medium dignified loyal calm">
+</article><article class="card" data-card data-size="medium" data-flat="true" data-heat="ac" data-search="chow chow china medium dignified loyal calm ">
   <a class="card__media" href="breeds/chow-chow.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/chow-chow.webp" alt="Chow Chow puppy" loading="lazy" decoding="async">
     <span class="card__size">Medium</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">China</p>
@@ -345,13 +454,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="medium" data-flat="true" data-heat="ac" data-search="english bulldog england medium calm courageous friendly">
+</article><article class="card" data-card data-size="medium" data-flat="true" data-heat="ac" data-search="english bulldog england medium calm courageous friendly ">
   <a class="card__media" href="breeds/english-bulldog.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#C69C76;--c2:#F2E8DC" role="img" aria-label="English Bulldog">
       <span class="art__initial" aria-hidden="true">E</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Medium</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">England</p>
@@ -365,10 +475,11 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="labrador retriever canada large friendly outgoing eager to please">
+</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="labrador retriever canada large friendly outgoing eager to please ">
   <a class="card__media" href="breeds/labrador-retriever.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/labrador-retriever.webp" alt="Labrador Retriever puppy" loading="lazy" decoding="async">
     <span class="card__size">Large</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Canada</p>
@@ -382,10 +493,11 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="golden retriever scotland large friendly devoted intelligent">
+</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="golden retriever scotland large friendly devoted intelligent ">
   <a class="card__media" href="breeds/golden-retriever.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/golden-retriever.webp" alt="Golden Retriever puppy" loading="lazy" decoding="async">
     <span class="card__size">Large</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Scotland</p>
@@ -399,10 +511,11 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="german shepherd germany large loyal confident courageous">
+</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="german shepherd germany large loyal confident courageous ">
   <a class="card__media" href="breeds/german-shepherd.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/german-shepherd.webp" alt="German Shepherd puppy" loading="lazy" decoding="async">
     <span class="card__size">Large</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Germany</p>
@@ -416,13 +529,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="rottweiler germany large loyal confident protective">
+</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="rottweiler germany large loyal confident protective ">
   <a class="card__media" href="breeds/rottweiler.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#1F1B18;--c2:#8E5A2E" role="img" aria-label="Rottweiler">
       <span class="art__initial" aria-hidden="true">R</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Large</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Germany</p>
@@ -436,13 +550,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="large" data-flat="false" data-heat="good" data-search="doberman germany large alert fearless loyal">
+</article><article class="card" data-card data-size="large" data-flat="false" data-heat="good" data-search="doberman germany large alert fearless loyal ">
   <a class="card__media" href="breeds/doberman.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#231C18;--c2:#A0582A" role="img" aria-label="Doberman">
       <span class="art__initial" aria-hidden="true">D</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Large</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Germany</p>
@@ -456,13 +571,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="boxer germany large fun-loving bright patient">
+</article><article class="card" data-card data-size="large" data-flat="false" data-heat="moderate" data-search="boxer germany large fun-loving bright patient ">
   <a class="card__media" href="breeds/boxer.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#B06A35;--c2:#EAD2B4" role="img" aria-label="Boxer">
       <span class="art__initial" aria-hidden="true">B</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Large</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Germany</p>
@@ -476,13 +592,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="giant" data-flat="false" data-heat="good" data-search="great dane germany giant gentle friendly dependable">
+</article><article class="card" data-card data-size="giant" data-flat="false" data-heat="good" data-search="great dane germany giant gentle friendly dependable ">
   <a class="card__media" href="breeds/great-dane.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#3D3F45;--c2:#A9ABB0" role="img" aria-label="Great Dane">
       <span class="art__initial" aria-hidden="true">G</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Giant</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Germany</p>
@@ -496,13 +613,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="giant" data-flat="false" data-heat="ac" data-search="saint bernard switzerland giant gentle patient watchful">
+</article><article class="card" data-card data-size="giant" data-flat="false" data-heat="ac" data-search="saint bernard switzerland giant gentle patient watchful ">
   <a class="card__media" href="breeds/saint-bernard.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#9C4A22;--c2:#F2E6D6" role="img" aria-label="Saint Bernard">
       <span class="art__initial" aria-hidden="true">S</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Giant</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Switzerland</p>
@@ -516,13 +634,14 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="giant" data-flat="false" data-heat="ac" data-search="tibetan mastiff tibet giant independent reserved protective">
+</article><article class="card" data-card data-size="giant" data-flat="false" data-heat="ac" data-search="tibetan mastiff tibet giant independent reserved protective ">
   <a class="card__media" href="breeds/tibetan-mastiff.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <div class="art" style="--c1:#4A2E1E;--c2:#B5713D" role="img" aria-label="Tibetan Mastiff">
       <span class="art__initial" aria-hidden="true">T</span>
       <span class="art__paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13.5" cy="27" rx="6" ry="8" transform="rotate(-22 13.5 27)"/><ellipse cx="25" cy="15.5" rx="6.2" ry="8.6" transform="rotate(-7 25 15.5)"/><ellipse cx="39" cy="15.5" rx="6.2" ry="8.6" transform="rotate(7 39 15.5)"/><ellipse cx="50.5" cy="27" rx="6" ry="8" transform="rotate(22 50.5 27)"/></svg></span>
     </div>
     <span class="card__size">Giant</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Tibet</p>
@@ -536,10 +655,11 @@
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
-</article><article class="card" data-card data-size="giant" data-flat="false" data-heat="good" data-search="cane corso italy giant assertive loyal intelligent">
+</article><article class="card" data-card data-size="giant" data-flat="false" data-heat="good" data-search="cane corso italy giant assertive loyal intelligent ">
   <a class="card__media" href="breeds/cane-corso.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     <img src="assets/img/breeds/cane-corso.webp" alt="Cane Corso puppy" loading="lazy" decoding="async">
     <span class="card__size">Giant</span>
+    
   </a>
   <div class="card__body">
     <p class="card__origin">Italy</p>
@@ -550,6 +670,24 @@
       <div><dt>Adult weight</dt><dd>40–50 kg</dd></div>
     </dl>
     <button class="btn btn--price" type="button" data-quote-open="cane-corso" data-cursor="Price">
+      <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</article><article class="card card--special" data-card data-special data-size="giant" data-flat="false" data-heat="good" data-search="formentino cane corso italy giant assertive loyal intelligent special rare formentino">
+  <a class="card__media" href="breeds/formentino-cane-corso.html" data-cursor="Meet" tabindex="-1" aria-hidden="true">
+    <img src="assets/img/breeds/formentino-cane-corso.webp" alt="Formentino Cane Corso puppy" loading="lazy" decoding="async">
+    <span class="card__size">Giant</span>
+    <span class="card__special">★ Formentino</span>
+  </a>
+  <div class="card__body">
+    <p class="card__origin">Italy</p>
+    <h3 class="card__name"><a href="breeds/formentino-cane-corso.html">Formentino Cane Corso</a></h3>
+    <ul class="card__traits"><li>Assertive</li><li>Loyal</li><li>Intelligent</li></ul>
+    <dl class="card__specs">
+      <div><dt>Lifespan</dt><dd>9–12 yrs</dd></div>
+      <div><dt>Adult weight</dt><dd>40–50 kg</dd></div>
+    </dl>
+    <button class="btn btn--price" type="button" data-quote-open="formentino-cane-corso" data-cursor="Price">
       <span>View Price</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </div>
@@ -580,7 +718,7 @@
       <div><h3>Shop</h3><p><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Amritsar, Punjab</span></p><p>Open daily, 10 am – 8 pm</p><p><a href="https://maps.google.com/?q=Amritsar,+Punjab" target="_blank" rel="noopener">Get directions →</a></p></div>
       <div><h3>Talk to us</h3><p><a href="tel:+918847361573">+91 88473 61573</a></p><p><a href="mailto:hello@pawsboutique.in">hello@pawsboutique.in</a></p></div>
       <div><h3>Puppies by size</h3><p><a href="puppies.html?size=toy">Toy breeds</a></p><p><a href="puppies.html?size=small">Small breeds</a></p><p><a href="puppies.html?size=medium">Medium breeds</a></p><p><a href="puppies.html?size=large">Large breeds</a></p><p><a href="puppies.html?size=giant">Giant breeds</a></p></div>
-      <div><h3>Popular</h3><p><a href="breeds/pomeranian.html">Pomeranian</a></p><p><a href="breeds/shih-tzu.html">Shih Tzu</a></p><p><a href="breeds/pug.html">Pug</a></p><p><a href="breeds/beagle.html">Beagle</a></p><p><a href="breeds/siberian-husky.html">Siberian Husky</a></p></div>
+      <div><h3>Popular</h3><p><a href="breeds/party-pomeranian.html">Super Compact Party Pomeranian</a></p><p><a href="breeds/shih-tzu.html">Shih Tzu</a></p><p><a href="breeds/pug.html">Pug</a></p><p><a href="breeds/beagle.html">Beagle</a></p><p><a href="breeds/blue-french-bulldog.html">Blue French Bulldog</a></p></div>
     </div>
     <div class="footer__word" aria-hidden="true">Paws Boutique</div>
     <div class="footer__base"><span>© 2026 Paws Boutique, Amritsar</span><span>Puppies are never sold before eight weeks of age.</span></div>
@@ -605,7 +743,7 @@
         <label class="field">
           <span class="sr">Breed</span>
           <select name="breed" data-q-breed>
-            <optgroup label="Toy"><option value="pomeranian">Pomeranian</option><option value="shih-tzu">Shih Tzu</option><option value="toy-poodle">Toy Poodle</option><option value="maltese">Maltese</option><option value="chihuahua">Chihuahua</option><option value="yorkshire-terrier">Yorkshire Terrier</option></optgroup><optgroup label="Small"><option value="pug">Pug</option><option value="beagle">Beagle</option><option value="french-bulldog">French Bulldog</option><option value="lhasa-apso">Lhasa Apso</option><option value="dachshund">Dachshund</option></optgroup><optgroup label="Medium"><option value="cocker-spaniel">Cocker Spaniel</option><option value="siberian-husky">Siberian Husky</option><option value="samoyed">Samoyed</option><option value="chow-chow">Chow Chow</option><option value="english-bulldog">English Bulldog</option></optgroup><optgroup label="Large"><option value="labrador-retriever">Labrador Retriever</option><option value="golden-retriever">Golden Retriever</option><option value="german-shepherd">German Shepherd</option><option value="rottweiler">Rottweiler</option><option value="doberman">Doberman</option><option value="boxer">Boxer</option></optgroup><optgroup label="Giant"><option value="great-dane">Great Dane</option><option value="saint-bernard">Saint Bernard</option><option value="tibetan-mastiff">Tibetan Mastiff</option><option value="cane-corso">Cane Corso</option></optgroup>
+            <optgroup label="Toy"><option value="pomeranian">Pomeranian</option><option value="party-pomeranian">Super Compact Party Pomeranian</option><option value="shih-tzu">Shih Tzu</option><option value="toy-poodle">Toy Poodle</option><option value="black-toy-poodle">Black Toy Poodle</option><option value="maltese">Maltese</option><option value="chihuahua">Chihuahua</option><option value="yorkshire-terrier">Yorkshire Terrier</option></optgroup><optgroup label="Small"><option value="pug">Pug</option><option value="beagle">Beagle</option><option value="french-bulldog">French Bulldog</option><option value="blue-french-bulldog">Blue French Bulldog</option><option value="silver-french-bulldog">Silver French Bulldog</option><option value="lhasa-apso">Lhasa Apso</option><option value="dachshund">Dachshund</option></optgroup><optgroup label="Medium"><option value="cocker-spaniel">Cocker Spaniel</option><option value="siberian-husky">Siberian Husky</option><option value="odd-eyed-siberian-husky">Odd-Eyed Siberian Husky</option><option value="samoyed">Samoyed</option><option value="chow-chow">Chow Chow</option><option value="english-bulldog">English Bulldog</option></optgroup><optgroup label="Large"><option value="labrador-retriever">Labrador Retriever</option><option value="golden-retriever">Golden Retriever</option><option value="german-shepherd">German Shepherd</option><option value="rottweiler">Rottweiler</option><option value="doberman">Doberman</option><option value="boxer">Boxer</option></optgroup><optgroup label="Giant"><option value="great-dane">Great Dane</option><option value="saint-bernard">Saint Bernard</option><option value="tibetan-mastiff">Tibetan Mastiff</option><option value="cane-corso">Cane Corso</option><option value="formentino-cane-corso">Formentino Cane Corso</option></optgroup>
             <option value="help">Not sure yet — help me choose</option>
           </select>
         </label>

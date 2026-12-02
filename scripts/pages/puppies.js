@@ -6,7 +6,7 @@ module.exports = function puppies(data) {
   const body = `
 <section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow" data-hero-in>${data.breeds.length} breeds · ${esc(c.city)}</p>
+    <p class="eyebrow" data-hero-in>${data.breedCount} breeds · ${esc(c.city)}</p>
     <h1 class="page-hero__h">${lines(["Puppies for sale", "in <em>" + esc(c.city) + ".</em>"])}</h1>
     <p class="lead" data-hero-in>Tap <strong>View Price</strong> on any breed. We'll send the price with photos and videos of the puppies available now.</p>
   </div>
@@ -22,6 +22,7 @@ module.exports = function puppies(data) {
     </div>
     <div class="filters" role="tablist" aria-label="Filter by size" data-filters>
       <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="special">★ Special</button>
       ${data.sizes.map((s) => `<button type="button" role="tab" aria-selected="false" data-filter="${s.id}">${s.label}</button>`).join("")}
       <span class="filters__pill" aria-hidden="true" data-filter-pill></span>
     </div>
@@ -37,8 +38,8 @@ module.exports = function puppies(data) {
   </div>
 </section>`;
   return {
-    title: `Puppies for Sale in ${c.city} — ${data.breeds.length} Breeds | ${c.name}`,
-    description: `Browse ${data.breeds.length} pedigree dog breeds available in ${c.city}: toy, small, medium, large and giant. Vet-checked and vaccinated. Tap View Price for photos and price on WhatsApp.`,
+    title: `Puppies for Sale in ${c.city} — ${data.breedCount} Breeds | ${c.name}`,
+    description: `Browse ${data.breedCount} pedigree dog breeds available in ${c.city}: toy, small, medium, large and giant. Vet-checked and vaccinated. Tap View Price for photos and price on WhatsApp.`,
     body,
     page: "puppies",
     canonical: "puppies.html",

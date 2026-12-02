@@ -218,7 +218,8 @@
 
     const match = (c) => {
       if (size === "popular" && !c.hasAttribute("data-featured")) return false;
-      if (size !== "all" && size !== "popular" && c.dataset.size !== size) return false;
+      if (size === "special" && !c.hasAttribute("data-special")) return false;
+      if (size !== "all" && size !== "popular" && size !== "special" && c.dataset.size !== size) return false;
       const q = search ? search.value.trim().toLowerCase() : "";
       if (q && !c.dataset.search.includes(q)) return false;
       if (flat && flat.checked && c.dataset.flat !== "true") return false;

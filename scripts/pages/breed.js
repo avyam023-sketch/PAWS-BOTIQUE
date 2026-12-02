@@ -22,7 +22,7 @@ module.exports = function breed(data, b) {
   <div class="wrap breed-hero__in">
     <div class="breed-hero__copy">
       <nav class="crumbs" aria-label="Breadcrumb" data-hero-in><a href="${root}index.html">Home</a><span>/</span><a href="${root}puppies.html">Puppies</a><span>/</span><span aria-current="page">${esc(b.name)}</span></nav>
-      <p class="eyebrow" data-hero-in>${size.label} breed · ${esc(c.city)}</p>
+      <p class="eyebrow" data-hero-in>${b.special ? `★ Special: ${esc(b.badge)} · ` : ""}${size.label} breed · ${esc(c.city)}</p>
       <h1 class="page-hero__h">${lines([`${esc(b.name)}`, "puppies <em>for sale.</em>"])}</h1>
       <p class="lead" data-hero-in>${esc(b.blurb)}</p>
       <ul class="card__traits card__traits--lg" data-hero-in>${b.traits.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>

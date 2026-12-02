@@ -36,10 +36,12 @@ const heatLabel = { good: "Handles heat well", moderate: "Fine with care in summ
 function card(b, data, root) {
   const size = data.sizes.find((s) => s.id === b.size);
   const href = `${root}breeds/${b.id}.html`;
-  return `<article class="card" data-card data-size="${b.size}" data-flat="${b.flat}" data-heat="${b.heat}" data-search="${esc([b.name, b.origin, size.label, ...b.traits].join(" ").toLowerCase())}">
+  const words = [b.name, b.origin, size.label, ...b.traits, b.special ? `special rare ${b.badge}` : ""];
+  return `<article class="card${b.special ? " card--special" : ""}" data-card${b.special ? " data-special" : ""} data-size="${b.size}" data-flat="${b.flat}" data-heat="${b.heat}" data-search="${esc(words.join(" ").toLowerCase())}">
   <a class="card__media" href="${href}" data-cursor="Meet" tabindex="-1" aria-hidden="true">
     ${breedArt(b, root)}
     <span class="card__size">${size.label}</span>
+    ${b.special ? `<span class="card__special">★ ${esc(b.badge)}</span>` : ""}
   </a>
   <div class="card__body">
     <p class="card__origin">${esc(b.origin)}</p>
