@@ -353,7 +353,7 @@
     function message() {
       const n = breedName(state.breed);
       return [
-        `Hi ${C.name}, ${n ? `I'd like the price for a ${n} puppy.` : "I'd like help choosing a breed."}`,
+        `Hi ${C.name}, ${n ? `I'd like the price for a ${n} ${byId[state.breed] && byId[state.breed].cat ? "kitten" : "puppy"}.` :"I'd like help choosing a breed."}`,
         state.gender && `Gender: ${state.gender}`,
         state.when && `When: ${state.when}`,
         `Name: ${state.name}`,

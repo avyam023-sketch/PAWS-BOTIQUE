@@ -37,6 +37,8 @@
     { id: "medium", label: "Medium", weight: "14 – 30 kg", fit: "Active homes with some space", scale: 0.74, showcase: "odd-eyed-siberian-husky" },
     { id: "large", label: "Large", weight: "25 – 60 kg", fit: "Families, houses, guarding", scale: 0.88, showcase: "golden-retriever" },
     { id: "giant", label: "Giant", weight: "50 kg and up", fit: "Large homes and experienced owners", scale: 1, showcase: "formentino-cane-corso" },
+    // cat: true — gets a filter tab and price-form group, but no dog-size panel on the homepage.
+    { id: "kitten", label: "Kittens", weight: "3 – 5.5 kg adult", fit: "Calm indoor homes and flats", scale: 0.42, cat: true },
   ];
 
   /*
@@ -73,6 +75,9 @@
       blurb: "Long, low and full of character. Dachshunds are brave, funny and devoted — stairs should be kept to a minimum for their backs." },
 
     // Medium
+    { id: "border-collie", name: "Border Collie", size: "medium", origin: "Scotland", life: "12–15 yrs", weight: "14–20 kg", traits: ["Brilliant", "Energetic", "Loyal"], kids: "Yes", flat: false, grooming: "Medium", energy: "High", heat: "moderate", coat: ["#1E1E22", "#F1F1EE"],
+      special: true, badge: "Import bloodline",
+      blurb: "From an imported, show-winning bloodline. The Border Collie is the cleverest of all working dogs: eager to learn, devoted to its family, and happiest with daily exercise and a job to do." },
     { id: "cocker-spaniel", name: "Cocker Spaniel", size: "medium", origin: "England", life: "12–14 yrs", weight: "12–15 kg", traits: ["Gentle", "Happy", "Smart"], kids: "Yes", flat: true, grooming: "Medium", energy: "Medium", heat: "moderate", coat: ["#A2552C", "#E2B07E"],
       blurb: "Soft-natured, eager to please and very good with children. One of the best all-round family dogs of medium size." },
     { id: "siberian-husky", name: "Siberian Husky", size: "medium", origin: "Siberia", life: "12–14 yrs", weight: "16–27 kg", traits: ["Friendly", "Energetic", "Vocal"], kids: "Yes", flat: false, grooming: "Medium", energy: "High", heat: "ac", coat: ["#5E6872", "#F1F2F2"], featured: true,
@@ -95,8 +100,6 @@
       blurb: "Calm and devoted with family, serious with strangers. A powerful guardian that needs early socialising and a confident owner." },
     { id: "doberman", name: "Doberman", size: "large", origin: "Germany", life: "10–12 yrs", weight: "27–45 kg", traits: ["Alert", "Fearless", "Loyal"], kids: "With training", flat: false, grooming: "Low", energy: "High", heat: "good", coat: ["#231C18", "#A0582A"],
       blurb: "Sleek, fast and highly trainable. Dobermans bond closely with their family and are natural watchdogs." },
-    { id: "boxer", name: "Boxer", size: "large", origin: "Germany", life: "10–12 yrs", weight: "25–32 kg", traits: ["Fun-loving", "Bright", "Patient"], kids: "Yes", flat: false, grooming: "Low", energy: "High", heat: "moderate", coat: ["#B06A35", "#EAD2B4"],
-      blurb: "Playful, patient with children and protective when it matters. Boxers keep their puppy energy for years." },
 
     // Giant
     { id: "great-dane", name: "Great Dane", size: "giant", origin: "Germany", life: "7–10 yrs", weight: "50–80 kg", traits: ["Gentle", "Friendly", "Dependable"], kids: "Yes", flat: false, grooming: "Low", energy: "Medium", heat: "good", coat: ["#3D3F45", "#A9ABB0"],
@@ -107,6 +110,11 @@
       blurb: "An ancient guardian breed with a lion-like mane. Independent and deeply protective — for experienced owners with space." },
     { id: "cane-corso", name: "Cane Corso", size: "giant", origin: "Italy", life: "9–12 yrs", weight: "40–50 kg", traits: ["Assertive", "Loyal", "Intelligent"], kids: "With training", flat: false, grooming: "Low", energy: "Medium", heat: "good", coat: ["#2E2F33", "#6E6A66"],
       blurb: "A calm, athletic Italian mastiff. Devoted to family and a formidable guardian — best with an owner who will train consistently." },
+
+    // Kittens (cat: true switches the wording from "puppies" to "kittens")
+    { id: "persian-kitten", name: "Bi-Colour Doll Face Persian", size: "kitten", cat: true, origin: "Iran (Persia)", life: "12–17 yrs", weight: "3–5.5 kg", traits: ["Calm", "Gentle", "Affectionate"], kids: "Yes", flat: true, grooming: "High", energy: "Low", heat: "ac", coat: ["#E8A462", "#FFFFFF"],
+      special: true, badge: "Doll face",
+      blurb: "A bi-colour Doll Face Persian: a sweet, natural face with a long, silky white-and-orange coat. Quiet, gentle and made for indoor life, with daily brushing and a cool room in summer." },
   ];
 
   /*
@@ -133,7 +141,8 @@
     const i = breeds.findIndex((b) => b.id === s.of);
     breeds.splice(i + 1, 0, { ...breeds[i], featured: false, ...s, special: true });
   }
-  const breedCount = breeds.filter((b) => !b.special).length;
+  // Colour/feature lines (`of`) are not extra breeds; kittens are counted on their own.
+  const breedCount = breeds.filter((b) => !b.of && !b.cat).length;
 
   // TODO: confirm each line with the client before launch.
   const promises = [

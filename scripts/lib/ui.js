@@ -24,7 +24,7 @@ function photo(id) {
 
 function breedArt(b, root, { eager = false } = {}) {
   const src = photo(b.id);
-  if (src) return `<img src="${root}${src}" alt="${esc(b.name)} puppy" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  if (src) return `<img src="${root}${src}" alt="${esc(b.name)} ${b.cat ? "kitten" : "puppy"}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   return `<div class="art" style="--c1:${b.coat[0]};--c2:${b.coat[1]}" role="img" aria-label="${esc(b.name)}">
       <span class="art__initial" aria-hidden="true">${esc(b.name[0])}</span>
       <span class="art__paw">${icon.paw}</span>

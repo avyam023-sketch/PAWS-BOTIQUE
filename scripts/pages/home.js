@@ -82,7 +82,7 @@ module.exports = function home(data) {
       <p class="lead">A flat in the walled city and a kothi in Ranjit Avenue need different breeds. Scroll through the five sizes.</p>
       <span class="size__hint">${icon.arrow}</span>
     </div>
-    ${data.sizes.map((s, i) => {
+    ${data.sizes.filter((s) => !s.cat).map((s, i) => {
       const list = data.breeds.filter((b) => b.size === s.id);
       const show = byId[s.showcase];
       const showSrc = show && photo(show.id);

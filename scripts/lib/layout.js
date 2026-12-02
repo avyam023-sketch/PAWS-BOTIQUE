@@ -56,7 +56,7 @@ function footer(data, root) {
     <div class="footer__grid">
       <div><h3>Shop</h3><p>${icon.pin}<span>${esc(c.address)}</span></p><p>${esc(c.hours)}</p>${c.mapUrl ? `<p><a href="${c.mapUrl}" target="_blank" rel="noopener">Get directions →</a></p>` : ""}</div>
       <div><h3>Talk to us</h3><p><a href="tel:${c.phone}">${esc(c.phoneDisplay)}</a></p><p><a href="mailto:${c.email}">${esc(c.email)}</a></p>${c.instagram ? `<p><a href="${c.instagram}" target="_blank" rel="noopener">Instagram</a></p>` : ""}</div>
-      <div><h3>Puppies by size</h3>${data.sizes.map((s) => `<p><a href="${root}puppies.html?size=${s.id}">${s.label} breeds</a></p>`).join("")}</div>
+      <div><h3>Puppies by size</h3>${data.sizes.filter((s) => !s.cat).map((s) => `<p><a href="${root}puppies.html?size=${s.id}">${s.label} breeds</a></p>`).join("")}</div>
       <div><h3>Popular</h3>${data.breeds.filter((b) => b.featured).slice(0, 5).map((b) => `<p><a href="${root}breeds/${b.id}.html">${esc(b.name)}</a></p>`).join("")}</div>
     </div>
     <div class="footer__word" aria-hidden="true">${esc(c.name)}</div>
