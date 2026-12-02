@@ -137,14 +137,14 @@ function quoteModal(data) {
 </div>`;
 }
 
-function layout({ title, description, body, data, depth = 0, page = "", scripts = [], modules = [], canonical = "", jsonLd = null, preloader = false }) {
+function layout({ title, description, body, data, depth = 0, page = "", scripts = [], modules = [], canonical = "", jsonLd = null, preloader = false, base = "" }) {
   const c = data.company;
   const root = "../".repeat(depth);
   const url = `${c.siteUrl}/${canonical}`;
   return `<!doctype html>
 <html lang="en-IN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">${base ? `\n<base href="${base}">` : ""}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">

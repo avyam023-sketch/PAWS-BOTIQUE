@@ -34,6 +34,19 @@ function write(rel, html) {
   fs.writeFileSync(out, html);
 }
 
+// Hosting settings from the environment:
+// - SITE_URL, or Netlify's own URL variable, sets the address used in canonical tags, sharing tags,
+//   the sitemap and robots.txt. Without either, company.siteUrl from data.js is used.
+// - BASE_PATH is the folder the site is served from ("/" on Netlify; "/PAWS-BOTIQUE/" on GitHub Pages).
+//   Only the 404 page needs it, because it can be shown at any depth.
+const envUrl = process.env.SITE_URL || process.env.URL;
+if (envUrl) data.company.siteUrl = envUrl.replace(/\/+$/, "");
+const BASE_PATH = process.env.BASE_PATH || "/";
+if (!/^\/([^:]*\/)?$/.test(BASE_PATH)) {
+  console.error(`BASE_PATH must be a URL folder like "/" or "/PAWS-BOTIQUE/", got "${BASE_PATH}"`);
+  process.exit(1);
+}
+
 // Fail on broken content; warn on things to finish before launch.
 const sizeIds = new Set(data.sizes.map((s) => s.id));
 const seen = new Set();
@@ -55,7 +68,7 @@ if (noPhoto) todo.push(`${noPhoto} breeds have no photo yet (src/assets/img/bree
 
 fs.rmSync(DIST, { recursive: true, force: true });
 copyDir(path.join(SRC, "assets"), path.join(DIST, "assets"));
-for (const f of ["favicon.svg", "robots.txt", "CNAME"]) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(DIST, f));
+for (const f of ["favicon.svg", "CNAME"]) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(DIST, f));
 fs.writeFileSync(path.join(DIST, ".nojekyll"), "");
 
 const built = [];
@@ -66,11 +79,12 @@ function emit(rel, page) {
 emit("index.html", pages.home(data));
 emit("puppies.html", pages.puppies(data));
 for (const b of data.breeds) emit(`breeds/${b.id}.html`, pages.breed(data, b));
-emit("404.html", pages.notFound(data));
+emit("404.html", { ...pages.notFound(data), base: BASE_PATH });
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = built.filter((r) => r !== "404.html").map((r) => `  <url><loc>${data.company.siteUrl}/${r === "index.html" ? "" : r}</loc><lastmod>${today}</lastmod></url>`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${data.company.siteUrl}/sitemap.xml\n`);
 
-console.log(`Built ${built.length} pages (${data.breedCount} breeds + ${data.breeds.length - data.breedCount} specials) → dist/`);
+console.log(`Built ${built.length} pages (${data.breedCount} breeds + ${data.breeds.length - data.breedCount} specials) → dist/  [site URL ${data.company.siteUrl}, base ${BASE_PATH}]`);
 if (todo.length) console.warn(`\nBefore launch:\n${todo.map((t) => `  • ${t}`).join("\n")}`);

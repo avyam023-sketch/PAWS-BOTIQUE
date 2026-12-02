@@ -1,0 +1,39 @@
+# Netlify: builds the static site into dist/ and serves it.
+# Connect the GitHub repo in Netlify ("Add new site" -> "Import an existing project");
+# these settings are picked up automatically, nothing to type in the Netlify UI.
+
+[build]
+  command = "node scripts/build.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # The site is served from the domain root on Netlify. The canonical/sitemap address comes from
+  # Netlify's own URL variable (your custom domain once it is set as the primary domain).
+  # To force a specific address, add SITE_URL under Site configuration -> Environment variables.
+  BASE_PATH = "/"
+
+# Removed breeds: send old links somewhere useful instead of the 404 page.
+[[redirects]]
+  from = "/breeds/boxer.html"
+  to = "/puppies.html"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Photos, mascot art and third-party libraries rarely change: let browsers keep them for a week.
+# (CSS, page scripts and HTML keep Netlify's default, so edits show up straight away.)
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

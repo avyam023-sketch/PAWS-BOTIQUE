@@ -42,6 +42,14 @@ npm run serve     # serves dist/ on http://localhost:8080
 
 You need Node 18+ and nothing else. `dist/` is committed, so it can be uploaded to any static host as-is (Netlify, Vercel, Cloudflare Pages, cPanel/Hostinger via FTP). Pushing to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`. This needs a one-time setting: **Settings → Pages → Source: GitHub Actions**.
 
+### Hosting on Netlify
+
+`netlify.toml` holds every setting, so connecting the GitHub repo in Netlify is enough: it runs `node scripts/build.js` and publishes `dist/`. Each push redeploys.
+
+- The address used in canonical tags, the sitemap and `robots.txt` comes from Netlify's `URL` variable, which is the primary domain once one is set. To force one, set `SITE_URL` in Netlify's environment variables.
+- `BASE_PATH` is the folder the site is served from: `/` on Netlify, `/PAWS-BOTIQUE/` on GitHub Pages. Only the 404 page uses it.
+- Old breed pages that were removed are redirected in `netlify.toml`.
+
 ## Before launch: what to replace
 
 The build prints a "Before launch" list until these are done.
