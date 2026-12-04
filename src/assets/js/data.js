@@ -139,6 +139,8 @@
       blurb: "One brown eye and one ice-blue eye. A striking Siberian Husky that needs the same cool room in summer and plenty of exercise." },
     { id: "black-german-shepherd", of: "german-shepherd", name: "Black German Shepherd", badge: "Solid black", coat: ["#151515", "#3C3C3C"],
       blurb: "A solid black German Shepherd: the same loyal, intelligent and protective companion, in a rare all-black coat." },
+    { id: "blue-chow-chow", of: "chow-chow", name: "Blue Chow Chow", badge: "Rare blue", featured: true, coat: ["#4F5762", "#8C939C"],
+      blurb: "One of the rarest Chow Chow colours: a smoky blue-grey teddy-bear coat with the breed's blue-black tongue. Calm, loyal and dignified, and needs a cool room in summer." },
     { id: "formentino-cane-corso", of: "cane-corso", name: "Formentino Cane Corso", badge: "Formentino", coat: ["#C9A27A", "#7A7F86"],
       blurb: "The rare Formentino Cane Corso: a fawn coat with a blue-grey mask. Calm, loyal and protective, for an owner who will train consistently." },
   ];
