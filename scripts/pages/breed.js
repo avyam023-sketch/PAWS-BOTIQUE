@@ -1,6 +1,5 @@
 /* One page per breed, for search ("<breed> puppies in Amritsar") and for sharing on WhatsApp. */
-const { esc, icon, card, breedArt, lines, heatLabel } = require("../lib/ui");
-const { waLink } = require("../lib/layout");
+const { esc, icon, card, breedArt, lines, heatLabel, breedWa } = require("../lib/ui");
 
 module.exports = function breed(data, b) {
   const c = data.company;
@@ -30,8 +29,7 @@ module.exports = function breed(data, b) {
       <p class="lead" data-hero-in>${esc(b.blurb)}</p>
       <ul class="card__traits card__traits--lg" data-hero-in>${b.traits.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       <div class="hero__cta" data-hero-in>
-        <button class="btn btn--accent btn--lg" type="button" data-quote-open="${b.id}" data-magnetic><span>View Price</span>${icon.arrow}</button>
-        <a class="btn btn--wa btn--lg" href="${waLink(c, `Hi ${c.name}, I'd like the price of a ${b.name} ${one}.`)}" target="_blank" rel="noopener" data-magnetic>${icon.whatsapp}<span>WhatsApp</span></a>
+        <a class="btn btn--wa btn--lg" href="${esc(breedWa(b, c))}" target="_blank" rel="noopener" data-magnetic>${icon.whatsapp}<span>Get the price on WhatsApp</span></a>
       </div>
     </div>
     <div class="breed-hero__media" data-breed-media>${breedArt(b, root, { eager: true })}</div>
@@ -58,7 +56,7 @@ ${related.length ? `<section class="listing">
 <section class="band">
   <div class="wrap band__in">
     <h2 class="h2">Want to see the ${esc(b.name)} ${many} <em>available now?</em></h2>
-    <button class="btn btn--accent btn--lg" type="button" data-quote-open="${b.id}" data-magnetic><span>View Price</span>${icon.arrow}</button>
+    <a class="btn btn--wa btn--lg" href="${esc(breedWa(b, c))}" target="_blank" rel="noopener" data-magnetic>${icon.whatsapp}<span>Get the price on WhatsApp</span></a>
   </div>
 </section>`;
   return {

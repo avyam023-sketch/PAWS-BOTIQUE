@@ -64,20 +64,18 @@ The build prints a "Before launch" list until these are done.
 
 Until a breed has a photo, its card shows coat-colour art: a gradient in the breed's typical coat colours with its initial. Real photos replace it automatically on the next build. Buyers decide on photos, so this is the most important item on the list.
 
-## Where quote requests go
+## Where price enquiries go
 
-With `company.leadWebhook` empty (the default), submitting the flashcards opens WhatsApp with every answer pre-filled:
+Every enquiry is a WhatsApp message to `company.whatsapp`. The site collects no names or numbers.
 
-```
-Hi Paws Boutique, I'd like the price for a German Shepherd puppy.
-Gender: Female
-When: This month
-Name: …
-WhatsApp: +91 98…
-City: Amritsar
-```
+- **Breed cards and breed pages**: the "Price on WhatsApp" button opens WhatsApp with a message written for that breed (built by `breedWa` in `scripts/lib/ui.js`), for example:
 
-Set `leadWebhook` to an n8n (or any) webhook URL and each request is POSTed there as JSON (`breed`, `breedName`, `gender`, `when`, `name`, `phone`, `city`, `page`, `submittedAt`, `message`). From there it can be logged to a sheet or CRM and sent as an instant WhatsApp alert to the owner. The visitor still gets a button to continue on WhatsApp. If the webhook fails, the visitor is told and offered WhatsApp instead, so no lead is lost silently.
+  ```
+  Hi Paws Boutique, I'm interested in a Blue Chow Chow puppy. Please send me the price, with photos and videos of the puppies available now.
+  https://pawsboutique.in/breeds/blue-chow-chow.html
+  ```
+
+- **"Get a price" (header and homepage)**: three quick questions (breed, male or female, when), then a preview of the message and a "Send on WhatsApp" button.
 
 ## Where things live
 

@@ -108,19 +108,17 @@ function quoteModal(data) {
         </div>
       </div>
 
-      <div class="flash" role="group" aria-labelledby="q-contact" data-flash="contact">
-        <h3 class="flash__q" id="q-contact"><span class="flash__n">04</span>Where should we send the price?</h3>
-        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required placeholder="Full name"></label>
-        <label class="field"><span>WhatsApp number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile number"></label>
-        <label class="field"><span>City</span><input name="city" autocomplete="address-level2" value="${esc(c.city)}"></label>
-        <p class="field__err" data-q-err role="alert"></p>
-        <button class="btn btn--accent flash__next" type="submit">Send me the price ${icon.arrow}</button>
+      <div class="flash" role="group" aria-labelledby="q-send" data-flash="send">
+        <h3 class="flash__q" id="q-send"><span class="flash__n">04</span>Send your enquiry on WhatsApp</h3>
+        <p class="flash__note">Your message is written for you. Tap below, then press send in WhatsApp. We reply there with the price, photos and videos.</p>
+        <pre class="q-preview" data-q-preview aria-label="Your message"></pre>
+        <a class="btn btn--wa flash__next" data-q-send href="${waLink(c)}" target="_blank" rel="noopener">${icon.whatsapp}<span>Send on WhatsApp</span></a>
       </div>
 
       <div class="flash flash--done" data-flash="done" tabindex="-1">
         <span class="done__icon">${icon.check}</span>
-        <h3 class="flash__q" data-q-done-title>Thank you.</h3>
-        <p data-q-done-text>We'll send the price, photos and videos on WhatsApp shortly.</p>
+        <h3 class="flash__q">Almost done!</h3>
+        <p>Just press send in WhatsApp and we'll reply with the price, photos and videos.</p>
         <a class="btn btn--wa" data-q-wa href="${waLink(c)}" target="_blank" rel="noopener">${icon.whatsapp}<span>Open WhatsApp chat</span></a>
       </div>
     </form>

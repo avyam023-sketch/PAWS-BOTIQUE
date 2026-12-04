@@ -33,6 +33,14 @@ function breedArt(b, root, { eager = false } = {}) {
 
 const heatLabel = { good: "Handles heat well", moderate: "Fine with care in summer", ac: "Needs AC in summer" };
 
+// Every breed and special has its own WhatsApp message, written for that breed.
+function breedWa(b, c) {
+  const one = b.cat ? "kitten" : "puppy", many = b.cat ? "kittens" : "puppies";
+  const url = `${String(c.siteUrl).replace(/\/$/, "")}/breeds/${b.id}.html`;
+  const text = `Hi ${c.name}, I'm interested in a ${b.name} ${one}. Please send me the price, with photos and videos of the ${many} available now.\n${url}`;
+  return `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
 function card(b, data, root) {
   const size = data.sizes.find((s) => s.id === b.size);
   const href = `${root}breeds/${b.id}.html`;
@@ -51,9 +59,9 @@ function card(b, data, root) {
       <div><dt>Lifespan</dt><dd>${esc(b.life)}</dd></div>
       <div><dt>Adult weight</dt><dd>${esc(b.weight)}</dd></div>
     </dl>
-    <button class="btn btn--price" type="button" data-quote-open="${b.id}" data-cursor="Price">
-      <span>View Price</span>${icon.arrow}
-    </button>
+    <a class="btn btn--price" href="${esc(breedWa(b, data.company))}" target="_blank" rel="noopener" data-cursor="WhatsApp">
+      ${icon.whatsapp}<span class="lbl-l">Price on WhatsApp</span><span class="lbl-s">Get Price</span>
+    </a>
   </div>
 </article>`;
 }
@@ -61,4 +69,4 @@ function card(b, data, root) {
 // Split a phrase into masked lines for the rise-in headline animation.
 const lines = (arr) => arr.map((l) => `<span class="line"><span>${l}</span></span>`).join("");
 
-module.exports = { esc, icon, photo, breedArt, card, lines, heatLabel };
+module.exports = { esc, icon, photo, breedArt, card, lines, heatLabel, breedWa };

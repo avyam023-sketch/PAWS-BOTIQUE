@@ -25,9 +25,6 @@
     mapUrl: "https://maps.google.com/?q=Amritsar,+Punjab", // TODO: the shop's Google Maps link
     instagram: "", // TODO: optional, e.g. https://instagram.com/pawsboutique
     siteUrl: "https://pawsboutique.in", // TODO: final domain (used for sitemap + canonical URLs)
-    // Optional: an n8n (or any) webhook that receives quote requests as JSON.
-    // Leave empty and every request opens WhatsApp with the details pre-filled.
-    leadWebhook: "",
   };
 
   const sizes = [

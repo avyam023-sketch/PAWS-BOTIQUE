@@ -281,8 +281,9 @@
     const barEl = $("[data-q-bar]", root);
     const countEl = $("[data-q-count]", root);
     const back = $("[data-back]", root);
-    const err = $("[data-q-err]", root);
     const waBtn = $("[data-q-wa]", root);
+    const sendBtn = $("[data-q-send]", root);
+    const preview = $("[data-q-preview]", root);
     const total = order.length - 1;
     const state = {};
     let idx = 0;
@@ -316,6 +317,7 @@
       countEl.textContent = step;
       back.disabled = idx === 0 || idx === total;
       $(".quote__count", root).style.visibility = idx === total ? "hidden" : "visible";
+      if (order[idx] === "send") prepare();
     }
     // The deck is as tall as its tallest card, so nothing overflows on small screens.
     function fitDeck() {
@@ -344,34 +346,25 @@
     $$("[data-next]", root).forEach((b) => b.addEventListener("click", () => go(idx + 1)));
     back.addEventListener("click", () => go(idx - 1));
 
-    function normPhone(v) {
-      let d = String(v).replace(/\D/g, "");
-      if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
-      if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
-      return /^[6-9]\d{9}$/.test(d) ? d : null;
-    }
+    // The only way to enquire: a WhatsApp message to the shop, written from the visitor's answers.
     function message() {
+      state.breed = select.value;
       const n = breedName(state.breed);
+      const kind = byId[state.breed] && byId[state.breed].cat ? "kitten" : "puppy";
       return [
-        `Hi ${C.name}, ${n ? `I'd like the price for a ${n} ${byId[state.breed] && byId[state.breed].cat ? "kitten" : "puppy"}.` :"I'd like help choosing a breed."}`,
+        `Hi ${C.name}, ${n ? `I'd like the price for a ${n} ${kind}.` : "I'd like help choosing a breed."}`,
         state.gender && `Gender: ${state.gender}`,
         state.when && `When: ${state.when}`,
-        `Name: ${state.name}`,
-        `WhatsApp: +91 ${state.phone}`,
-        state.city && `City: ${state.city}`,
       ].filter(Boolean).join("\n");
     }
     const waUrl = (text) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+    function prepare() {
+      const m = message();
+      preview.textContent = m;
+      sendBtn.href = waBtn.href = waUrl(m);
+    }
 
-    function done(kind) {
-      const n = breedName(state.breed);
-      const first = state.name.split(" ")[0];
-      $("[data-q-done-title]", root).textContent = `Thank you, ${first}.`;
-      $("[data-q-done-text]", root).textContent =
-        kind === "sent" ? `We'll WhatsApp the price${n ? ` of our ${n} puppies` : ""}, with photos and videos, to +91 ${state.phone} shortly.` :
-        kind === "failed" ? "We couldn't send that automatically. Tap below to send it to us on WhatsApp instead." :
-        "Your message is ready in WhatsApp — just tap send. If it didn't open, use the button below.";
-      waBtn.href = waUrl(message());
+    function done() {
       go(total);
       if (motion) {
         const path = $(".check-path", flashes[total]);
@@ -398,32 +391,9 @@
       }
     }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const fd = new FormData(form);
-      const name = String(fd.get("name") || "").trim();
-      const phone = normPhone(fd.get("phone"));
-      const nameEl = form.elements.name, phoneEl = form.elements.phone;
-      nameEl.setAttribute("aria-invalid", String(name.length < 2));
-      phoneEl.setAttribute("aria-invalid", String(!phone));
-      if (name.length < 2 || !phone) {
-        err.textContent = name.length < 2 ? "Please enter your name." : "Please enter a valid 10-digit mobile number.";
-        if (motion) gsap.fromTo(flashes[idx], { x: -10 }, { x: 0, duration: 0.6, ease: "elastic.out(1.2, 0.25)" });
-        (name.length < 2 ? nameEl : phoneEl).focus();
-        return;
-      }
-      err.textContent = "";
-      Object.assign(state, { breed: select.value, name, phone, city: String(fd.get("city") || "").trim() });
-      if (C.leadWebhook) {
-        const payload = { ...state, breedName: breedName(state.breed) || "Help me choose", page: location.href, submittedAt: new Date().toISOString(), message: message() };
-        fetch(C.leadWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-          .then((r) => done(r.ok ? "sent" : "failed"))
-          .catch(() => done("failed"));
-      } else {
-        window.open(waUrl(message()), "_blank", "noopener");
-        done("wa");
-      }
-    });
+    // A real link (not window.open), so phones hand it straight to the WhatsApp app.
+    sendBtn.addEventListener("click", () => { prepare(); setTimeout(done, 300); });
+    form.addEventListener("submit", (e) => e.preventDefault());
 
     function trap(e) {
       if (e.key === "Escape") return close();
@@ -441,8 +411,6 @@
       form.reset();
       Object.keys(state).forEach((k) => delete state[k]);
       $$(".choice", root).forEach((x) => x.classList.remove("is-picked"));
-      $$("[aria-invalid]", root).forEach((x) => x.removeAttribute("aria-invalid"));
-      err.textContent = "";
       if (breedId && (byId[breedId] || breedId === "help")) select.value = breedId;
       state.breed = select.value;
       setTitle();
