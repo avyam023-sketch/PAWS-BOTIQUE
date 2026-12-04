@@ -73,6 +73,8 @@
       blurb: "Bred as an indoor sentinel in Tibetan monasteries. Calm at home, wary of strangers, and a good small watchdog." },
     { id: "dachshund", name: "Dachshund", size: "small", origin: "Germany", life: "12–16 yrs", weight: "7–15 kg", traits: ["Curious", "Clever", "Spunky"], kids: "Yes", flat: true, grooming: "Low", energy: "Medium", heat: "good", coat: ["#7B3F22", "#C98C5A"],
       blurb: "Long, low and full of character. Dachshunds are brave, funny and devoted — stairs should be kept to a minimum for their backs." },
+    { id: "cockapoo", name: "Cockapoo", size: "small", origin: "USA", life: "13–16 yrs", weight: "5–11 kg", traits: ["Affectionate", "Playful", "Low-shedding"], kids: "Yes", flat: true, grooming: "High", energy: "Medium", heat: "good", coat: ["#C68E5B", "#F1DCC0"],
+      blurb: "A Cocker Spaniel crossed with a Poodle: soft, curly, low-shedding and endlessly friendly. A happy, easy family dog that fits well in a flat." },
 
     // Medium
     { id: "border-collie", name: "Border Collie", size: "medium", origin: "Scotland", life: "12–15 yrs", weight: "14–20 kg", traits: ["Brilliant", "Energetic", "Loyal"], kids: "Yes", flat: false, grooming: "Medium", energy: "High", heat: "moderate", coat: ["#1E1E22", "#F1F1EE"],
@@ -88,6 +90,8 @@
       blurb: "A teddy-bear coat and the famous blue-black tongue. Chow Chows are calm, clean and loyal to their family, and need an air-conditioned room and regular brushing through a Punjab summer." },
     { id: "english-bulldog", name: "English Bulldog", size: "medium", origin: "England", life: "8–10 yrs", weight: "18–23 kg", traits: ["Calm", "Courageous", "Friendly"], kids: "Yes", flat: true, grooming: "Low", energy: "Low", heat: "ac", coat: ["#C69C76", "#F2E8DC"],
       blurb: "Steady, patient and low-energy. Bulldogs are content in a flat but must be kept cool — they do not handle heat well." },
+    { id: "american-bully", name: "American Bully", size: "medium", origin: "USA", life: "10–12 yrs", weight: "20–40 kg", traits: ["Confident", "Gentle", "Loyal"], kids: "Yes", flat: true, grooming: "Low", energy: "Medium", heat: "moderate", coat: ["#5F646B", "#D9D4CC"],
+      blurb: "Broad, muscular and powerful to look at, but gentle and people-loving at heart. A loyal companion that needs daily walks and a cool room in the hottest months." },
 
     // Large
     { id: "labrador-retriever", name: "Labrador Retriever", size: "large", origin: "Canada", life: "11–13 yrs", weight: "25–36 kg", traits: ["Friendly", "Outgoing", "Eager to please"], kids: "Yes", flat: false, grooming: "Low", energy: "High", heat: "moderate", coat: ["#E2BE85", "#F6E7C9"], featured: true,
@@ -133,6 +137,8 @@
       blurb: "A light silver-grey French Bulldog: one of the rarest Frenchie colours, with the breed's playful, easygoing nature." },
     { id: "odd-eyed-siberian-husky", of: "siberian-husky", name: "Odd-Eyed Siberian Husky", badge: "Odd eyes", featured: true,
       blurb: "One brown eye and one ice-blue eye. A striking Siberian Husky that needs the same cool room in summer and plenty of exercise." },
+    { id: "black-german-shepherd", of: "german-shepherd", name: "Black German Shepherd", badge: "Solid black", coat: ["#151515", "#3C3C3C"],
+      blurb: "A solid black German Shepherd: the same loyal, intelligent and protective companion, in a rare all-black coat." },
     { id: "formentino-cane-corso", of: "cane-corso", name: "Formentino Cane Corso", badge: "Formentino", coat: ["#C9A27A", "#7A7F86"],
       blurb: "The rare Formentino Cane Corso: a fawn coat with a blue-grey mask. Calm, loyal and protective, for an owner who will train consistently." },
   ];
